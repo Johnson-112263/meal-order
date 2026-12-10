@@ -1,3 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>餐點團購選購表單</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --primary: #e85d04;
+      --primary-hover: #d04f00;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent-bg: #fff7ed;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      color: #111827;
+    }
+    .subtitle {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .field {
+      margin-bottom: 20px;
+    }
+    label.field-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    .required {
+      color: #dc2626;
+      margin-left: 4px;
+    }
+    input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    input[type="text"]:focus, input[type="number"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(232, 93, 4, 0.15);
+    }
+    input[readonly] {
+      background: #f9fafb;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .option-item:hover {
+      border-color: var(--primary);
+      background: var(--accent-bg);
+    }
+    .option-item input[type="radio"] {
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+      margin: 0;
+    }
+    .badge {
+      margin-left: auto;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--accent-bg);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .hidden {
+      display: none;
+    }
+    .summary-box {
+      background: #f9fafb;
+      border: 1px dashed #d1d5db;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 20px;
+    }
+    .summary-box h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+    .btn {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 16px;
+    }
     .btn:hover { background: var(--primary-hover); }
     .btn-secondary {
       background: #374151;
@@ -76,3 +213,177 @@
             </label>
             <label class="option-item">
               <input type="radio" name="meal" value="六號餐：塔塔香酥魚排蛋+炸物+飲品" data-fried="true" data-price="140" />
+              <span><strong>六號餐</strong>：塔塔香酥魚排蛋 + 炸物 + 飲品</span>
+              <span class="badge">$140</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field hidden" id="friedField">
+          <label class="field-label">炸物擇一<span class="required">*</span></label>
+          <div class="options">
+            <label class="option-item">
+              <input type="radio" name="fried" value="雞塊" />
+              <span>雞塊</span>
+            </label>
+            <label class="option-item">
+              <input type="radio" name="fried" value="雞球" />
+              <span>雞球</span>
+            </label>
+            <label class="option-item">
+              <input type="radio" name="fried" value="脆薯" />
+              <span>脆薯</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">飲品擇一<span class="required">*</span></label>
+          <div class="options">
+            <label class="option-item">
+              <input type="radio" name="drink" value="紅茶" data-extra="0" required />
+              <span>紅茶</span>
+            </label>
+            <label class="option-item">
+              <input type="radio" name="drink" value="可樂" data-extra="0" />
+              <span>可樂</span>
+            </label>
+            <label class="option-item">
+              <input type="radio" name="drink" value="雪碧" data-extra="0" />
+              <span>雪碧</span>
+            </label>
+            <label class="option-item">
+              <input type="radio" name="drink" value="奶茶 (+5$)" data-extra="5" />
+              <span>奶茶</span>
+              <span class="badge">+5$</span>
+            </label>
+            <label class="option-item">
+              <input type="radio" name="drink" value="無糖麥茶 (+10$)" data-extra="10" />
+              <span>無糖麥茶</span>
+              <span class="badge">+10$</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="amount">總金額（元，自動計算）</label>
+          <input type="number" id="amount" placeholder="請先選擇餐點與飲品" readonly required />
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">送出訂單</button>
+      </form>
+
+      <div class="toast" id="submitStatus" style="margin-top: 14px;"></div>
+
+      <div class="summary-box hidden" id="resultBox">
+        <h3>📋 您的點餐明細</h3>
+        <pre id="resultText" style="white-space: pre-wrap; margin: 0; font-family: inherit;"></pre>
+        <button type="button" class="btn btn-secondary" id="copyBtn">複製點餐內容</button>
+        <div class="toast" id="toast">已複製到剪貼簿！可以直接貼到 LINE 或群組囉。</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxCpJdHYUSXU09FKf--dA22APri8tHddNnBWnxjQf9jssg8-x5-j-t0WLIJLA853B0/exec";
+    const form = document.getElementById("orderForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const submitStatus = document.getElementById("submitStatus");
+    const friedField = document.getElementById("friedField");
+    const friedInputs = document.querySelectorAll('input[name="fried"]');
+    const resultBox = document.getElementById("resultBox");
+    const resultText = document.getElementById("resultText");
+    const copyBtn = document.getElementById("copyBtn");
+    const toast = document.getElementById("toast");
+    const amountInput = document.getElementById("amount");
+
+    function updateTotalAmount() {
+      const mealEl = document.querySelector('input[name="meal"]:checked');
+      const drinkEl = document.querySelector('input[name="drink"]:checked');
+      if (!mealEl) {
+        amountInput.value = "";
+        return;
+      }
+      const mealPrice = Number(mealEl.dataset.price || 0);
+      const drinkExtra = drinkEl ? Number(drinkEl.dataset.extra || 0) : 0;
+      amountInput.value = mealPrice + drinkExtra;
+    }
+
+    document.querySelectorAll('input[name="meal"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        const needsFried = radio.dataset.fried === "true";
+        friedField.classList.toggle("hidden", !needsFried);
+        friedInputs.forEach((input) => {
+          input.required = needsFried;
+          if (!needsFried) input.checked = false;
+        });
+        updateTotalAmount();
+      });
+    });
+
+    document.querySelectorAll('input[name="drink"]').forEach((radio) => {
+      radio.addEventListener("change", updateTotalAmount);
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("customerName").value.trim();
+      const meal = document.querySelector('input[name="meal"]:checked').value;
+      const friedChecked = document.querySelector('input[name="fried"]:checked');
+      const drinkEl = document.querySelector('input[name="drink"]:checked');
+      const amount = document.getElementById("amount").value.trim();
+
+      const payload = {
+        name,
+        meal,
+        fried: friedChecked ? friedChecked.value : "",
+        drink: drinkEl.value,
+        amount
+      };
+
+      const lines = [
+        `訂購人：${name}`,
+        `餐點：${meal}`,
+      ];
+      if (friedChecked) {
+        lines.push(`炸物：${friedChecked.value}`);
+      }
+      lines.push(`飲品：${drinkEl.value}`);
+      lines.push(`金額：${amount} 元`);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "送出中...";
+      submitStatus.style.display = "none";
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: JSON.stringify(payload)
+        });
+        submitStatus.textContent = "✅ 訂單已送出並記錄到試算表！";
+        submitStatus.style.background = "#ecfdf5";
+        submitStatus.style.color = "#065f46";
+        submitStatus.style.display = "block";
+      } catch (err) {
+        submitStatus.textContent = "❌ 送出失敗，請稍後再試或複製下方明細回傳。";
+        submitStatus.style.background = "#fef2f2";
+        submitStatus.style.color = "#991b1b";
+        submitStatus.style.display = "block";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "送出訂單";
+      }
+
+      resultText.textContent = lines.join("\n");
+      resultBox.classList.remove("hidden");
+      toast.style.display = "none";
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(resultText.textContent);
+      toast.style.display = "block";
+    });
+  </script>
+</body>
+</html>
